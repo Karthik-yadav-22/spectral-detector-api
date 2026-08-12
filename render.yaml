@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: spectral-detector-api
+    runtime: python
+    plan: standard # ResNet18 x3 + torch need more than the free tier's RAM
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: ALLOWED_ORIGIN
+        value: https://your-app.vercel.app
+      - key: PYTHON_VERSION
+        value: 3.11.9
